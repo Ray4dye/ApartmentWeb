@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentSpace Premium | Hunian & Investasi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <!-- Logo sekarang bisa diklik untuk kembali ke Beranda -->
+            <div class="logo" onclick="showSection('beranda', document.querySelector('.nav-item'))" style="cursor: pointer;">
+                Rent<span>Space</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('beranda', this)" class="nav-item active-link">Beranda</a></li>
+                <li><a href="#" onclick="showSection('pilihan', this)" class="nav-item">Pilihan Apartemen</a></li>
+                <li><a href="#" onclick="showSection('simulasi', this)" class="nav-item">Simulasi Pembayaran</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION: BERANDA -->
+    <section id="beranda" class="page-section active">
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Hunian Mewah, Investasi Cerdas.</h1>
+                <p>Temukan 12 pilihan apartemen eksklusif untuk disewa atau dimiliki dengan sistem kredit transparan dan proses yang mudah.</p>
+                <div class="btn-hero-wrapper">
+                    <button class="btn-primary" onclick="showSection('pilihan', document.querySelectorAll('.nav-item')[1])">
+                        Eksplorasi Unit <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container featured-container">
+            <h2 class="section-title">Unit Unggulan</h2>
+            <div id="featured-grid" class="grid"></div>
+        </div>
+    </section>
+
+    <!-- SECTION: PILIHAN APARTEMEN -->
+    <section id="pilihan" class="page-section">
+        <div class="container py-content">
+            <div class="filter-bar">
+                <h2 class="section-title">Katalog Apartemen</h2>
+                <div class="filters-container">
+                    <label>Urutkan Harga:</label>
+                    <div class="select-wrapper">
+                        <select id="sortFilter" onchange="filterData()">
+                            <option value="default">Pilih Urutan</option>
+                            <option value="murah">Termurah</option>
+                            <option value="mahal">Termahal</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+            <div id="apartment-grid" class="grid"></div>
+        </div>
+    </section>
+
+    <!-- SECTION: SIMULASI -->
+    <section id="simulasi" class="page-section">
+        <div class="container">
+            <div class="card-simulasi">
+                <div class="simulasi-header">
+                    <h2>Simulasi Kredit & Investasi</h2>
+                    <p>Hitung estimasi cicilan atau potensi pendapatan sewa Anda secara real-time.</p>
+                    <div class="tab-buttons">
+                        <button id="btn-sewa" onclick="toggleSimulasi('sewa')" class="tab-btn active">Sewa / Paylater</button>
+                        <button id="btn-beli" onclick="toggleSimulasi('beli')" class="tab-btn">Beli Investasi</button>
+                    </div>
+                </div>
+                <div class="simulasi-body">
+                    <div class="form-side">
+                        <div class="input-group">
+                            <label id="labelHarga"><i class="fas fa-tag"></i> Harga Unit (Rp)</label>
+                            <input type="number" id="inputHarga" placeholder="Masukkan angka tanpa titik/koma">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-hand-holding-usd"></i> Uang Muka / DP (%)</label>
+                            <input type="number" id="inputDP" value="10">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-calendar-alt"></i> Tenor (Bulan)</label>
+                            <select id="inputTenor">
+                                <option value="12">12 Bulan (1 Tahun)</option>
+                                <option value="24">24 Bulan (2 Tahun)</option>
+                                <option value="60">60 Bulan (5 Tahun)</option>
+                                <option value="120">120 Bulan (10 Tahun)</option>
+                            </select>
+                        </div>
+                        <button class="btn-calculate" onclick="hitungKredit()">Hitung Estimasi <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="result-side">
+                        <p id="hasilTitle">Estimasi Cicilan:</p>
+                        <h3 id="cicilanHasil">Rp 0</h3>
+                        <div class="result-details">
+                            <div class="detail-item"><span>Bunga</span><span>5% Flat / Tahun</span></div>
+                            <div class="detail-item"><span>Biaya Admin</span><span>Gratis</span></div>
+                            <div id="invest-note" class="detail-item hidden"><span>Estimasi ROI</span><span style="color: #10b981;">5-7% / Tahun</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Rent<span>Space</span>
+                </div>
+                <div class="footer-info">
+                    <p class="group-name">Dibuat oleh: <strong>Kelompok 2</strong></p>
+                    <ul class="member-list">
+                        <li><i class="fas fa-user-circle"></i> Raynar Talib</li>
+                        <li><i class="fas fa-user-circle"></i> Faqih Rachman</li>
+                        <li><i class="fas fa-user-circle"></i> Ahmad Kobayashi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 RentSpace Premium. Seluruh Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
